@@ -37,9 +37,6 @@
     }).addTo(map);
 </script>
 
-</body>
-</html>
-
 <script>
 // Agrega un marcador en el centro de la CDMX con un popup abierto por defecto
 L.marker([19.4326, -99.1332]).addTo(map)
@@ -49,4 +46,49 @@ L.marker([19.4326, -99.1332]).addTo(map)
 // Segundo marcador: Coyoacán
 L.marker([19.3467, -99.1617]).addTo(map)
   .bindPopup('Coyoacán');
+
+  L.marker([19.326234, -99.179029]).addTo(map)
+  .bindPopup('CU');
+
+    L.marker([19.433949, -99.195811]).addTo(map)
+  .bindPopup('Polanco');
+
+      L.marker([19.358961, -99.271353]).addTo(map)
+  .bindPopup('Santa Fe');
+
+
+  L.marker([19.375733, -99.189855]).addTo(map)
+  .bindPopup('Mixcoac');
+
+
+  L.marker([19.330667, -99.275042]).addTo(map)
+  .bindPopup('San Bartolo');
+
+// Define la capa vacía para las alcaldías
+var alcaldiasLayer = L.geoJSON(null, {
+    style: {
+        color: 'blue',
+        weight: 2,
+        fillOpacity: 0.1
+    },
+    onEachFeature: function (feature, layer) {
+        if (feature.properties && feature.properties.NOMGEO) {
+            layer.bindPopup('Alcaldía: ' + feature.properties.NOMGEO);
+        }
+    }
+});
+ // Cargar el archivo GeoJSON (debe estar en la misma carpeta o cambiar la ruta)
+fetch('alcaldias.geojson')
+    .then(response => response.json())
+    .then(data => {
+        alcaldiasLayer.addData(data);
+    });
+
+// Agregar control de capas para encender/apagar
+var overlayMaps = {
+    "Alcaldías CDMX": alcaldiasLayer
+};
+  
 </script>
+</body>
+</html>
